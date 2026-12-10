@@ -79,6 +79,7 @@ Sigue estos pasos para ejecutar el proyecto en tu máquina:
 4. **Configurar Variables de Entorno:**
     Crea un archivo .env en la raíz del proyecto y agrega lo siguiente (reemplaza con tus credenciales):
 
+    ```env
     SECRET_KEY=tu_clave_secreta_de_django
     DEBUG=True
     DB_NAME=tiza_db
@@ -112,24 +113,19 @@ Sigue estos pasos para ejecutar el proyecto en tu máquina:
 Instrucciones: Crea una carpeta llamada screenshots en la raíz del proyecto y guarda allí las siguientes imágenes. Luego, reemplaza los textos de los enlaces de abajo con los nombres de tus archivos.
 
 Pantalla de Login:
-https://screenshots/login.png
-Muestra el diseño institucional "Pizarrón" con los colores de Tiza IA.
+![Muestra el diseño institucional "Pizarrón" con los colores de Tiza IA.](screenshots/login.png)
 
 Dashboard y Chat de IA:
-https://screenshots/dashboard_chat.png
-Muestra la conversación con Gemini y el panel de historial lateral.
+![Muestra la conversación con Gemini y el panel de historial lateral.](screenshots/dashboard_chat.png)
 
 Prueba de Cifrado en Base de Datos:
-https://screenshots/pgadmin_cifrado.png
-Captura de pgAdmin mostrando la tabla usuarios_mensaje con el texto ilegible (gAAAA...).
+![Captura de pgAdmin mostrando la tabla usuarios_mensaje con el texto ilegible (gAAAA...).](screenshots/pgadmin_cifrado.png)
 
 Prueba de Roles (Postman):
-https://screenshots/postman_403.png
-Captura del error 403 en Postman al intentar acceder con el rol de Rector.
+![Captura del error 403 en Postman al intentar acceder con el rol de Rector.](screenshots/postman_403.png)
 
 Pantalla de Planes:
-https://screenshots/planes.png
-Muestra la vista de suscripciones con el modelo SaaS.
+![Muestra la vista de suscripciones con el modelo SaaS.](screenshots/planes.png)
 
 ## 🤖 Desarrollo Asistido por IA
 
@@ -139,4 +135,4 @@ Muestra la vista de suscripciones con el modelo SaaS.
 4. Depurar errores complejos (problemas de CSS Flexbox, validación de llaves Auth0, expiración de tokens JWT).
 5. Traducir conceptos técnicos a un lenguaje claro para la sustentación.
 
-Desarrollado por [Jhon Alejandro Piedrahita] y [María José González] para la clase de Fundamentos de Programación Web.
+Desarrollado por Jhon Alejandro Piedrahita y María José González para la clase de Fundamentos de Programación Web.
