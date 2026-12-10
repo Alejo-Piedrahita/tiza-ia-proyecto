@@ -1,0 +1,371 @@
+:root {
+    --verde-bosque: #0F3D2E;
+    --verde-salvia: #5E8067;
+    --marfil: #F4EEDC;
+    --gris-carbon: #2E2E2E;
+    --blanco: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--verde-bosque); /* Fondo de pizarrón */
+    color: var(--marfil);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilos de la barra de navegación */
+.navbar {
+    background-color: rgba(15, 61, 46, 0.9);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--verde-salvia);
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--marfil);
+    letter-spacing: 2px;
+}
+
+.nav-links a {
+    color: var(--marfil);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--verde-salvia);
+}
+
+/* El contenedor principal */
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+    min-height: 0; /* NUEVO: Evita que la página principal crezca hacia abajo */
+}
+
+/* Estilos para las tarjetas (Login/Registro) */
+.card {
+    background-color: var(--marfil);
+    color: var(--gris-carbon);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    width: 100%;
+    max-width: 400px;
+    margin: auto;
+}
+
+.card h2 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--verde-bosque);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--verde-bosque);
+    color: var(--marfil);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn:hover {
+    background-color: var(--verde-salvia);
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: rgba(15, 61, 46, 0.9);
+    font-size: 0.9rem;
+    color: var(--verde-salvia);
+}
+
+/* El contenedor del dashboard */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    height: 100%;
+    min-height: 0; /* NUEVO */
+    gap: 1rem;
+}
+
+/* El panel del historial */
+.historial {
+    width: 25%;
+    background-color: rgba(46, 46, 46, 0.5);
+    border: 1px solid var(--verde-salvia);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0; /* NUEVO: Permite que el historial se encoja y active el scroll interno */
+}
+
+/* La lista del historial */
+#lista-historial {
+    overflow-y: auto; 
+    flex-grow: 1;
+    margin-top: 1rem;
+    padding-right: 0.5rem;
+    min-height: 0; /* NUEVO */
+}
+
+/* Estilo opcional para que la barra de scroll se vea bonita (opcional) */
+#lista-historial::-webkit-scrollbar {
+    width: 8px;
+}
+#lista-historial::-webkit-scrollbar-thumb {
+    background-color: var(--verde-salvia);
+    border-radius: 4px;
+}
+
+
+.historial h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--marfil);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--verde-salvia);
+    padding-bottom: 0.5rem;
+}
+
+.historial-item {
+    list-style: none;
+    padding: 0.75rem;
+    background-color: rgba(94, 128, 103, 0.2);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.historial-item:hover {
+    background-color: var(--verde-salvia);
+}
+
+/* El área de la consulta (donde está el chat) */
+.area-consulta {
+    width: 75%;
+    background-color: rgba(46, 46, 46, 0.3);
+    border: 1px solid var(--verde-salvia);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0; /* NUEVO */
+}
+
+.area-consulta h2 {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.respuesta-ia {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+    color: var(--marfil);
+    font-family: 'DM Sans', sans-serif;
+    white-space: pre-wrap; /* Para que respete los saltos de línea de la IA */
+}
+
+.input-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.input-container input {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 8px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    background-color: var(--marfil);
+    color: var(--gris-carbon);
+}
+
+.btn-enviar {
+    padding: 0 2rem;
+    background-color: var(--verde-salvia);
+    color: var(--marfil);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-enviar:hover {
+    background-color: var(--marfil);
+    color: var(--verde-bosque);
+}
+
+/* El contenedor de las burbujas del chat */
+.chat-container {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    min-height: 0; /* NUEVO */
+}
+
+.mensaje {
+    max-width: 80%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.mensaje-usuario {
+    align-self: flex-end;
+    background-color: var(--verde-salvia);
+    color: var(--marfil);
+    border-bottom-right-radius: 2px;
+}
+
+.mensaje-ia {
+    align-self: flex-start;
+    background-color: var(--marfil);
+    color: var(--gris-carbon);
+    border-bottom-left-radius: 2px;
+}
+
+/* Estilos de la página de Planes */
+.planes-container {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.planes-container h2 {
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 2rem;
+}
+
+.tarjetas-planes {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.plan-card {
+    background-color: var(--marfil);
+    color: var(--gris-carbon);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.plan-card.destacado {
+    border: 3px solid #F5C542; /* Color dorado para el plan avanzado */
+    transform: scale(1.05);
+}
+
+.plan-card h3 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--verde-bosque);
+    font-size: 1.5rem;
+}
+
+.precio {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--verde-salvia);
+    margin: 1rem 0;
+}
+
+.precio span {
+    font-size: 1rem;
+    color: var(--gris-carbon);
+}
+
+.plan-card ul {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.plan-card ul li {
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.plan-card ul li::before {
+    content: "✓";
+    color: var(--verde-salvia);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.btn-avanzado {
+    background-color: #F5C542;
+    color: var(--gris-carbon);
+}
+
+.btn-avanzado:hover {
+    background-color: #E0B030;
+}

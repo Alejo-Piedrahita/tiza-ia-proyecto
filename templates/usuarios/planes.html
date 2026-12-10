@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="planes-container">
+    <h2>Elige el plan ideal para tu institución</h2>
+    
+    <div class="tarjetas-planes">
+        <!-- Plan Básico -->
+        <div class="plan-card">
+            <h3>Plan Básico</h3>
+            <p class="precio">$20.000 <span>COP/mes</span></p>
+            <ul>
+                <li>Consultas con IA estándar</li>
+                <li>Historial de casos</li>
+                <li>Soporte básico</li>
+            </ul>
+            <button class="btn" onclick="cambiarPlan('basico')">Seleccionar Básico</button>
+        </div>
+
+        <!-- Plan Avanzado -->
+        <div class="plan-card destacado">
+            <h3>Plan Avanzado (RAG)</h3>
+            <p class="precio">$100.000 <span>COP/mes</span></p>
+            <ul>
+                <li>Todo lo del plan Básico</li>
+                <li>Acceso a base de conocimiento jurídica</li>
+                <li>Generación de documentos</li>
+                <li>Soporte prioritario</li>
+            </ul>
+            <button class="btn btn-avanzado" onclick="cambiarPlan('avanzado')">Pagar y Mejorar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function cambiarPlan(plan) {
+        const token = localStorage.getItem('access_token');
+        if (!token) return alert('Debes iniciar sesión para cambiar de plan.');
+
+        // Simulamos una pasarela de pago con una pequeña ventana de confirmación
+        if (!confirm(`Simulación de Pago: ¿Deseas proceder con el pago para el plan ${plan.toUpperCase()}?`)) {
+            return;
+        }
+
+        try {
+            const response = await fetch('http://127.0.0.1:8000/api/usuarios/actualizar-plan/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ plan: plan })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert(data.mensaje);
+                window.location.href = '/dashboard/'; // Volvemos al dashboard
+            } else {
+                alert('Error: ' + data.error);
+            }
+        } catch (error) {
+            alert('Error de conexión con el servidor.');
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+# Entorno virtual
+venv/
+env/
+
+# Variables de entorno (MUY IMPORTANTE)
+.env
+
+# Archivos compilados de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Base de datos local (si usaras SQLite)
+db.sqlite3
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos estáticos generados
+staticfiles/

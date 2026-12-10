@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-container">
+    <aside class="historial">
+        <button id="btn-nuevo-chat" class="btn" style="margin-top: 0; margin-bottom: 0.5rem; font-size: 0.9rem;">+ Nuevo Caso</button>
+        <a href="/planes/" class="btn"
+            style="display: block; text-align: center; text-decoration: none; margin-top: 0; margin-bottom: 1rem; font-size: 0.9rem;">Ver
+            Planes</a>
+        <h3>Historial</h3>
+        <ul id="lista-historial">
+            <!-- El JavaScript llenará esto -->
+        </ul>
+    </aside>
+
+    <section class="area-consulta">
+        <h2>¿En qué te puede ayudar Tiza IA hoy?</h2>
+
+        <div id="badge-plan" style="text-align: center; margin-bottom: 1rem;">
+            <!-- JavaScript lo llenará -->
+        </div>
+
+        <div id="chat-container" class="chat-container">
+            <!-- Aquí irán apareciendo los mensajes -->
+        </div>
+
+        <div class="input-container">
+            <input type="text" id="prompt-input" placeholder="Escribe tu consulta jurídica aquí..." autocomplete="off">
+            <button class="btn-enviar" id="btn-enviar">Enviar</button>
+            <button id="btn-documento" class="btn-enviar"
+                style="display: none; background-color: #F5C542; color: #0F3D2E;">📄 Generar Documento</button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // 1. Protección de la ruta
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+        window.location.href = '/login/';
+    }
+
+    let chatActualId = null;
+
+    // 2. Función para cargar el historial (lista de chats)
+    async function cargarHistorial() {
+        const response = await fetch('http://127.0.0.1:8000/api/usuarios/historial/', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (response.ok) {
+            const chats = await response.json();
+            const lista = document.getElementById('lista-historial');
+            lista.innerHTML = '';
+
+            chats.forEach(chat => {
+                const li = document.createElement('li');
+                li.className = 'historial-item';
+                li.innerText = chat.fecha + ' - ' + chat.titulo;
+
+                li.addEventListener('click', () => cargarMensajesChat(chat.id));
+                lista.appendChild(li);
+            });
+        }
+    }
+
+    // 3. Función para cargar los mensajes de un chat específico
+    async function cargarMensajesChat(chatId) {
+        chatActualId = chatId;
+        const response = await fetch(`http://127.0.0.1:8000/api/usuarios/chat/${chatId}/`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (response.ok) {
+            const mensajes = await response.json();
+            const chatContainer = document.getElementById('chat-container');
+            chatContainer.innerHTML = '';
+
+            mensajes.forEach(m => {
+                const div = document.createElement('div');
+                div.className = m.rol === 'user' ? 'mensaje mensaje-usuario' : 'mensaje mensaje-ia';
+                div.innerText = m.contenido;
+                chatContainer.appendChild(div);
+            });
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+    }
+
+    // 4. Evento del botón "Nuevo Caso"
+    document.getElementById('btn-nuevo-chat').addEventListener('click', function () {
+        chatActualId = null;
+        document.getElementById('chat-container').innerHTML = '';
+        document.getElementById('prompt-input').value = '';
+    });
+
+    // 5. Evento del botón Enviar
+    document.getElementById('btn-enviar').addEventListener('click', async function () {
+        const input = document.getElementById('prompt-input');
+        const prompt = input.value.trim();
+        const chatContainer = document.getElementById('chat-container');
+
+        if (!prompt) return alert('Por favor, escribe una consulta.');
+
+        const mensajeUsuario = document.createElement('div');
+        mensajeUsuario.className = 'mensaje mensaje-usuario';
+        mensajeUsuario.innerText = prompt;
+        chatContainer.appendChild(mensajeUsuario);
+
+        const mensajeIA = document.createElement('div');
+        mensajeIA.className = 'mensaje mensaje-ia';
+        mensajeIA.innerText = 'Pensando...';
+        chatContainer.appendChild(mensajeIA);
+
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+        input.value = '';
+
+        try {
+            const response = await fetch('http://127.0.0.1:8000/api/usuarios/consulta/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ prompt: prompt, chat_id: chatActualId })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                mensajeIA.innerText = data.respuesta;
+                chatActualId = data.chat_id; // Guardamos el ID del chat para las siguientes preguntas
+                cargarHistorial(); // Actualizamos la lista de chats
+            } else {
+                mensajeIA.innerText = "Error: " + (data.error || "No se pudo obtener respuesta.");
+            }
+        } catch (error) {
+            mensajeIA.innerText = "Error de conexión con el servidor.";
+        }
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    });
+
+    // 6. Cargar el historial al abrir la página
+    document.addEventListener("DOMContentLoaded", cargarHistorial);
+
+        // Mostrar el plan del usuario
+    async function cargarPlan() {
+        const response = await fetch('http://127.0.0.1:8000/api/usuarios/perfil/', {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (response.ok) {
+            const data = await response.json();
+            const badge = document.getElementById('badge-plan');
+            const color = data.plan === 'Plan Avanzado / RAG' ? '#F5C542' : '#5E8067';
+            badge.innerHTML = `<span style="background-color: ${color}; color: #0F3D2E; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold;">Plan actual: ${data.plan}</span>`;
+            
+            // Movemos esta validación AQUÍ ADENTRO para que sí tenga acceso a 'data'
+            if (data.plan === 'Plan Avanzado / RAG') {
+                document.getElementById('btn-documento').style.display = 'block';
+            }
+        }
+    }
+
+    // Evento para el botón de generar documento (Simulación RAG)
+    document.getElementById('btn-documento').addEventListener('click', function () {
+        alert('Función RAG (Plan Avanzado): El sistema generaría un documento jurídico estructurado con base en el contexto de este caso. (Simulación)');
+    });
+
+    document.addEventListener("DOMContentLoaded", cargarPlan);
+</script>
+{% endblock %}

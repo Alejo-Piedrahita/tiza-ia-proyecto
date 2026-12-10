@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiza IA | Soluciones Jurídicas</title>
+    <!-- Cargamos las fuentes de Google -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Cargamos nuestro CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Tiza IA</div>
+                <div class="nav-links" id="nav-links">
+            <!-- Ocultamos los botones por defecto -->
+            <a href="/login/" id="btn-login">Iniciar Sesión</a>
+            <a href="/registro/" id="btn-registro">Registrarse</a>
+            <!-- Este botón aparece solo si hay sesión -->
+            <a href="#" id="btn-logout" style="display: none;">Cerrar Sesión</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}
+        <!-- Aquí irá el contenido de cada página -->
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Tiza IA - Soluciones jurídicas para una educación más fuerte.</p>
+    </footer>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const token = localStorage.getItem('access_token');
+        const btnLogin = document.getElementById('btn-login');
+        const btnRegistro = document.getElementById('btn-registro');
+        const btnLogout = document.getElementById('btn-logout');
+
+        if (token) {
+            // Si hay token, ocultamos login/registro y mostramos cerrar sesión
+            btnLogin.style.display = 'none';
+            btnRegistro.style.display = 'none';
+            btnLogout.style.display = 'block';
+
+            btnLogout.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('access_token');
+                localStorage.removeItem('refresh_token');
+                window.location.href = '/login/';
+            });
+        }
+    });
+</script>
+
+</body>
+
+</html>
